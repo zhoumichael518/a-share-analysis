@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>观市 — A股市场分析</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#market" aria-label="观市首页">
+          <span class="brand-mark" aria-hidden="true">观</span>
+          <span><strong>观市</strong><small>MARKET INTELLIGENCE</small></span>
+        </a>
+
+        <div class="nav-label">工作台</div>
+        <nav class="primary-nav">
+          <a class="nav-item active" href="#market"><span class="nav-icon" aria-hidden="true">◫</span>市场概览</a>
+          <a class="nav-item" href="#watchlist"><span class="nav-icon" aria-hidden="true">☆</span>自选行情</a>
+          <a class="nav-item" href="#insights"><span class="nav-icon" aria-hidden="true">⌁</span>市场洞察</a>
+          <a class="nav-item" href="#analysis-workspace" data-analysis-tab="technicals"><span class="nav-icon" aria-hidden="true">⌁</span>技术分析</a>
+          <a class="nav-item" href="#analysis-workspace" data-analysis-tab="fundamentals"><span class="nav-icon" aria-hidden="true">◈</span>基本面筛选</a>
+          <a class="nav-item" href="#analysis-workspace" data-analysis-tab="activity"><span class="nav-icon" aria-hidden="true">⇄</span>资金与异动</a>
+          <a class="nav-item" href="#analysis-workspace" data-analysis-tab="backtest"><span class="nav-icon" aria-hidden="true">⌁</span>策略回测</a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="source-card">
+          <span class="source-dot" id="source-dot"></span>
+          <div><strong id="source-title">连接行情中</strong><small id="source-detail">等待市场数据源</small></div>
+          <span class="source-info" title="行情由所选市场数据源提供">i</span>
+        </div>
+      </aside>
+
+      <main class="main-content" id="market">
+        <header class="topbar">
+          <div class="breadcrumbs">工作台 <span>/</span> <strong>市场概览</strong></div>
+          <div class="topbar-right">
+            <span class="market-status" id="market-status"><i></i><span id="market-status-text">正在获取行情</span></span>
+            <span class="topbar-divider"></span>
+            <span class="date-label" id="today-label">2026年11月27日 星期五</span>
+            <button class="icon-button" aria-label="通知" title="通知">♧<span class="notification-dot"></span></button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow">FRIDAY, NOVEMBER 27 <span>·</span> 市场收盘</p>
+              <h1>市场概览<span class="heading-period">Market overview</span></h1>
+              <p class="heading-copy">读懂市场变化，把注意力放在重要的地方。</p>
+            </div>
+            <div class="heading-actions">
+              <button class="refresh-button" id="refresh-button"><span aria-hidden="true">↻</span> 刷新行情</button>
+              <button class="export-button" id="export-button"><span aria-hidden="true">↓</span> 导出观察清单</button>
+            </div>
+          </section>
+
+          <section class="market-strip" aria-label="主要指数行情">
+            <article class="index-card index-primary">
+              <div class="index-top"><span>上证指数</span><span class="index-code">000001.SH</span></div>
+              <div class="index-value" id="index-000001">—</div>
+              <div class="index-change" id="change-000001"><span>等待行情</span></div>
+            </article>
+            <article class="index-card">
+              <div class="index-top"><span>深证成指</span><span class="index-code">399001.SZ</span></div>
+              <div class="index-value" id="index-399001">—</div>
+              <div class="index-change" id="change-399001"><span>等待行情</span></div>
+            </article>
+            <article class="index-card">
+              <div class="index-top"><span>创业板指</span><span class="index-code">399006.SZ</span></div>
+              <div class="index-value" id="index-399006">—</div>
+              <div class="index-change" id="change-399006"><span>等待行情</span></div>
+            </article>
+            <article class="index-card">
+              <div class="index-top"><span>自选成交额合计</span><span class="index-code">截至最新报价</span></div>
+              <div class="index-value" id="market-turnover">—</div>
+              <div class="index-change volume-change"><span>仅统计自选股票，非沪深全市场</span></div>
+            </article>
+          </section>
+
+          <section class="breadth-row" id="insights">
+            <article class="breadth-card">
+              <div class="section-title"><h2>自选涨跌分布</h2><span class="info-label" title="只统计当前自选列表中的证券">?</span><span class="section-meta" id="breadth-scope">等待行情</span></div>
+              <div class="sentiment-main"><span class="sentiment-score" id="breadth-score">—</span><span class="sentiment-unit">% 上涨</span><span class="sentiment-tag" id="breadth-tag">自选标的</span></div>
+              <div class="breadth-bar" id="breadth-bar"><span class="bar-up" id="breadth-up-bar"></span><span class="bar-down" id="breadth-down-bar"></span></div>
+              <div class="breadth-legend"><span><i class="legend-up"></i>上涨 <strong id="breadth-up">—</strong></span><span><i class="legend-down"></i>下跌 <strong id="breadth-down">—</strong></span><span>平盘 <strong id="breadth-flat">—</strong></span></div>
+            </article>
+            <article class="insight-card">
+              <div class="insight-heading"><span class="insight-icon">✳</span><span>盘面观察</span><span class="insight-today">TODAY'S NOTE</span></div>
+              <p id="market-insight">连接行情后，将根据最新指数与自选标的表现生成盘面摘要。</p>
+              <div class="insight-footer"><span>仅基于指数与当前自选行情</span><a href="#watchlist">查看关注标的 <span>→</span></a></div>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="panel watchlist-panel" id="watchlist">
+              <div class="panel-heading">
+                <div><div class="panel-title-row"><h2>自选行情</h2><span class="count-pill" id="watch-count">6</span></div><p>持续跟踪你关注的公司</p></div>
+                <a class="text-link" href="#watchlist">查看全部 <span>→</span></a>
+              </div>
+              <div class="table-toolbar">
+                <label class="search-box"><span aria-hidden="true">⌕</span><input id="stock-search" type="search" placeholder="搜索名称或代码" aria-label="搜索股票名称或代码"><kbd>/</kbd></label>
+                <button class="filter-button" id="sort-button" aria-label="切换涨跌排序"><span aria-hidden="true">↕</span> 涨跌幅</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th scope="col">证券</th><th scope="col" class="align-right">最新价</th><th scope="col" class="align-right">涨跌幅</th><th scope="col" class="align-right">涨跌额</th><th scope="col"></th></tr></thead>
+                  <tbody id="stock-rows"></tbody>
+                </table>
+                <div class="empty-state" id="empty-state" hidden>没有找到匹配的股票</div>
+              </div>
+              <div class="table-footer"><span><span id="table-data-status">等待实时行情</span><span class="storage-status" id="watchlist-storage-status">SQLite 自选数据库</span></span><button id="add-stock-button"><span>＋</span> 添加自选</button></div>
+            </article>
+
+            <article class="panel detail-panel">
+              <div class="panel-heading detail-heading">
+                <div><div class="detail-symbol" id="detail-symbol">600519.SH <span class="market-chip">SH</span></div><h2 id="detail-name">贵州茅台</h2></div>
+                <button class="more-button" aria-label="更多操作">···</button>
+              </div>
+              <div class="detail-price-row"><span class="detail-price" id="detail-price">—</span><span class="detail-change" id="detail-change">—</span></div>
+              <div class="detail-subline"><span id="detail-price-label">最新价</span><span>·</span><span id="detail-data-source">等待实时行情</span><span class="detail-date" id="detail-date"></span></div>
+              <div class="chart-toolbar" aria-label="选择走势图时间范围">
+                <button class="range-button active" data-range="1D">日</button><button class="range-button" data-range="1W">周</button><button class="range-button" data-range="1M">月</button><button class="range-button" data-range="3M">季</button><button class="range-button" data-range="1Y">年</button>
+                <button class="chart-type" title="当前为折线图" aria-label="折线图">⌁</button>
+              </div>
+              <div class="chart-container">
+                <div class="chart-y-labels" id="chart-y-labels"><span>—</span><span>—</span><span>—</span><span>—</span></div>
+                <svg id="price-chart" class="price-chart" viewBox="0 0 420 150" preserveAspectRatio="none" role="img" aria-label="贵州茅台价格走势图">
+                  <defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--chart-color)" stop-opacity=".17"></stop><stop offset="100%" stop-color="var(--chart-color)" stop-opacity="0"></stop></linearGradient></defs>
+                  <g class="chart-grid"><path d="M0 10H420 M0 52H420 M0 94H420 M0 136H420"></path></g>
+                  <path id="chart-area" class="chart-area"></path><path id="chart-line" class="chart-line"></path>
+                  <line id="chart-crosshair" class="chart-crosshair" x1="0" y1="0" x2="0" y2="150" hidden></line>
+                  <circle id="chart-point" class="chart-point" cx="0" cy="0" r="4" hidden></circle>
+                </svg>
+                <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+                <div class="chart-x-labels" id="chart-x-labels"><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+              </div>
+              <div class="detail-stats"><div><span>今开</span><strong id="detail-open">—</strong></div><div><span>最高</span><strong id="detail-high">—</strong></div><div><span>最低</span><strong id="detail-low">—</strong></div><div><span>成交额</span><strong id="detail-amount">—</strong></div></div>
+            </article>
+          </section>
+
+          <section class="analysis-workspace" id="analysis-workspace">
+            <div class="analysis-heading">
+              <div><p class="eyebrow">RESEARCH TOOLS <span>·</span> 数据驱动</p><h2>深度分析</h2><p>技术指标、财务数据与策略验证；仅在真实数据可用时展示结果。</p></div>
+              <div class="analysis-tabs" role="tablist" aria-label="分析工具">
+                <button class="analysis-tab active" role="tab" aria-selected="true" data-analysis-tab="technicals">技术指标</button>
+                <button class="analysis-tab" role="tab" aria-selected="false" data-analysis-tab="fundamentals">基本面与筛选</button>
+                <button class="analysis-tab" role="tab" aria-selected="false" data-analysis-tab="activity">板块、资金与监控</button>
+                <button class="analysis-tab" role="tab" aria-selected="false" data-analysis-tab="backtest">策略回测</button>
+              </div>
+            </div>
+
+            <section class="analysis-view active" id="technical-analysis" data-analysis-view="technicals" role="tabpanel">
+              <div class="analysis-view-heading"><div><h3>个股技术分析</h3><p id="technical-stock-label">选择自选证券以查看 K 线和技术指标</p></div><div class="analysis-meta" id="technical-data-status">等待历史行情</div></div>
+              <div class="technical-grid">
+                <article class="subpanel technical-main">
+                  <div class="chart-controls">
+                    <div class="segmented-control" id="technical-range">
+                      <button data-range="1M">1月</button><button data-range="3M" class="active">3月</button><button data-range="1Y">1年</button>
+                    </div>
+                    <label class="check-chip"><input type="checkbox" data-ma="5" checked> MA5</label>
+                    <label class="check-chip"><input type="checkbox" data-ma="20" checked> MA20</label>
+                    <label class="check-chip"><input type="checkbox" data-ma="60"> MA60</label>
+                  </div>
+                  <div class="technical-legend"><span>开高低收 · 成交量</span><span class="ma5-label">MA5</span><span class="ma20-label">MA20</span><span class="ma60-label">MA60</span></div>
+                  <canvas id="candlestick-chart" height="270" role="img" aria-label="个股 K 线图"></canvas>
+                  <div class="indicator-toolbar">
+                    <span>副图指标</span>
+                    <button class="indicator-tab active" data-indicator="macd">MACD</button>
+                    <button class="indicator-tab" data-indicator="rsi">RSI</button>
+                    <button class="indicator-tab" data-indicator="bias">乖离率</button>
+                    <span class="indicator-summary" id="indicator-summary">—</span>
+                  </div>
+                  <canvas id="indicator-chart" height="112" role="img" aria-label="技术指标图"></canvas>
+                </article>
+                <article class="subpanel chip-panel">
+                  <div class="subpanel-heading"><div><h4>成交密集区估算</h4><p>按历史成交量与价位分布近似</p></div><span class="info-label" title="由历史 OHLCV 推算，不代表券商真实持仓成本">i</span></div>
+                  <canvas id="chip-chart" height="230" role="img" aria-label="历史成交价位分布估算"></canvas>
+                  <div class="chip-note" id="chip-summary">需要足够的历史成交量数据</div>
+                </article>
+              </div>
+            </section>
+
+            <section class="analysis-view" id="fundamental-analysis" data-analysis-view="fundamentals" role="tabpanel" hidden>
+              <div class="analysis-view-heading"><div><h3>基本面与自选筛选</h3><p>估值与财务指标以数据源最新披露为准，空值表示数据源未提供。</p></div><button class="refresh-button" id="load-fundamentals">读取基本面</button></div>
+              <div class="fundamental-grid" id="fundamental-cards"><div class="empty-analysis">选择证券并点击“读取基本面”。</div></div>
+              <div class="subpanel dividend-panel"><div class="subpanel-heading"><div><h4>分红记录</h4><p>公告和派息信息，供应商可能不完整</p></div></div><div class="chip-note" id="dividend-summary">等待基本面数据。</div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>公告/报告期</th><th>分红方案</th><th>派息比例（供应商口径）</th></tr></thead><tbody id="dividend-rows"><tr><td colspan="3">暂无数据</td></tr></tbody></table></div></div>
+              <div class="subpanel screener-panel">
+                <div class="subpanel-heading"><div><h4>自定义筛选器</h4><p>筛选范围：当前自选股（逐只请求可用的基本面）</p></div><span class="analysis-meta" id="screener-status">未运行</span></div>
+                <form id="screener-form" class="control-form">
+                  <label>PE(TTM) 低于<input id="filter-pe" type="number" min="0" step="1" value="20"></label>
+                  <label>连续年度 ROE 高于<input id="filter-roe" type="number" min="0" max="100" step="1" value="10">% </label>
+                  <label>连续年数<input id="filter-years" type="number" min="1" max="5" step="1" value="3"></label>
+                  <button class="refresh-button" type="submit">开始筛选</button>
+                </form>
+                <div class="data-table-wrap"><table class="data-table"><thead><tr><th>证券</th><th>PE(TTM)</th><th>PB</th><th>最新 ROE</th><th>连续达标年数</th><th>结果</th></tr></thead><tbody id="screener-rows"><tr><td colspan="6">筛选仅覆盖当前自选，不代表全市场选股。</td></tr></tbody></table></div>
+              </div>
+            </section>
+
+            <section class="analysis-view" id="market-activity" data-analysis-view="activity" role="tabpanel" hidden>
+              <div class="analysis-view-heading"><div><h3>板块资金与异动监控</h3><p>板块热度、资金流、北向资金与龙虎榜由市场数据源提供，可能存在延迟。</p></div><button class="refresh-button" id="load-activity">刷新市场数据</button></div>
+              <div class="activity-grid">
+                <article class="subpanel"><div class="subpanel-heading"><div><h4>行业热度</h4><p>按涨跌幅排序 · 数据源原始排名</p></div></div><div id="industry-heat" class="rank-list"><p class="empty-analysis">等待数据源</p></div></article>
+                <article class="subpanel"><div class="subpanel-heading"><div><h4>行业资金流向</h4><p>主力净流入 · 数据源口径</p></div></div><div id="industry-flow" class="rank-list"><p class="empty-analysis">等待数据源</p></div></article>
+                <article class="subpanel northbound-panel"><div class="subpanel-heading"><div><h4>北向资金</h4><p>历史净流向，不等同实时持仓</p></div></div><div id="northbound-data" class="northbound-data"><p class="empty-analysis">等待数据源</p></div></article>
+                <article class="subpanel"><div class="subpanel-heading"><div><h4>龙虎榜</h4><p>近 14 日披露记录</p></div></div>                <div class="chip-note" id="dragon-tiger-summary">等待龙虎榜数据。</div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>日期</th><th>证券</th><th>涨跌幅</th><th>净买额</th></tr></thead><tbody id="dragon-tiger-rows"><tr><td colspan="4">等待数据源</td></tr></tbody></table></div></article>
+              </div>
+              <article class="subpanel alert-panel">
+                <div class="subpanel-heading"><div><h4>自选异动监控</h4><p>仅监控当前自选；接近涨跌停按证券类别估算，特殊证券限制价可能不同；提醒保存在此浏览器会话</p></div><span class="analysis-meta" id="alert-count">0 条提醒</span></div>
+                <form id="alert-form" class="control-form">
+                  <label>涨跌幅提醒阈值 ±<input id="alert-change" type="number" min="1" max="20" step="0.5" value="8">%</label>
+                  <label>高换手提醒<input id="alert-turnover" type="number" min="1" max="100" step="1" value="5">%</label>
+                  <label>放量倍数（对比近 5 日均量）<input id="alert-volume" type="number" min="1.5" max="10" step="0.5" value="2">×</label>
+                  <button class="refresh-button" type="submit">应用并检查</button>
+                </form>
+                <div id="alert-list" class="alert-list"><p class="empty-analysis">等待行情数据或尚无触发提醒。</p></div>
+              </article>
+            </section>
+
+            <section class="analysis-view" id="strategy-backtest" data-analysis-view="backtest" role="tabpanel" hidden>
+              <div class="analysis-view-heading"><div><h3>策略回测</h3><p>基于日线收盘信号，不含滑点冲击；仅供研究，不构成投资建议。</p></div><span class="analysis-meta" id="backtest-status">尚未运行</span></div>
+              <article class="subpanel backtest-panel">
+                <form id="backtest-form" class="control-form">
+                  <label>策略标的<select id="backtest-code"></select></label>
+                  <label>买入规则<select id="backtest-entry"><option value="rsi14">RSI(14) 低于阈值</option><option value="sma20">收盘价上穿 MA20</option></select></label>
+                  <label>卖出规则<select id="backtest-exit"><option value="rsi14">RSI(14) 高于阈值</option><option value="sma20">收盘价下穿 MA20</option></select></label>
+                  <label id="entry-threshold-label">买入 RSI 阈值<input id="backtest-entry-value" type="number" min="5" max="45" value="30"></label>
+                  <label id="exit-threshold-label">卖出 RSI 阈值<input id="backtest-exit-value" type="number" min="55" max="95" value="70"></label>
+                  <label>单边成本（基点）<input id="backtest-cost" type="number" min="0" max="200" value="10"></label>
+                  <button class="refresh-button" type="submit">运行 5 年回测</button>
+                </form>
+                <div class="backtest-disclaimer"><strong>重要提示：</strong>历史回测不代表未来表现。回测按收盘信号、下一交易日收盘成交，采用全仓单标的简化模型；忽略停牌、涨跌停无法成交、税费差异及滑点，实际结果可能显著不同。</div>
+                <div class="backtest-metrics" id="backtest-metrics"><span>运行回测后显示收益、回撤、胜率与基准比较</span></div>
+                <canvas id="backtest-chart" height="230" role="img" aria-label="策略回测历史收益曲线"></canvas>
+              </article>
+            </section>
+          </section>
+
+          <footer class="disclaimer">
+            <span class="disclaimer-mark">i</span>
+            <p><strong>数据与风险提示</strong>　行情由所选数据源提供，可能延迟或暂时不可用；自选涨跌分布只统计当前列表，不代表全市场广度。信息仅供参考，不构成投资建议。</p>
+            <span class="disclaimer-version">观市</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="add-stock-dialog" id="add-stock-dialog" aria-labelledby="add-stock-title">
+      <form id="add-stock-form">
+        <div class="dialog-heading">
+          <div><h2 id="add-stock-title">添加自选</h2><p>搜索证券代码、中文名称或拼音首字母。</p></div>
+          <button class="dialog-close" id="close-add-dialog" type="button" aria-label="关闭">×</button>
+        </div>
+        <label class="dialog-label" for="stock-code-input">搜索证券</label>
+        <input id="stock-code-input" name="query" type="search" autocomplete="off" maxlength="30" placeholder="名称、拼音首字母或代码，如 贵州茅台 / gzmt" aria-controls="stock-search-results" aria-describedby="add-stock-message">
+        <p class="dialog-message" id="add-stock-message" role="status" aria-live="polite"></p>
+        <div class="stock-search-results" id="stock-search-results" role="listbox" aria-label="搜索结果"></div>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" id="cancel-add-dialog" type="button">取消</button>
+          <button class="dialog-submit" id="submit-add-stock" type="submit">搜索</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
